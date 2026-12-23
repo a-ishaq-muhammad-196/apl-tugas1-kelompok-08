@@ -1,0 +1,27 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+actor Mahasiswa as m
+actor Dosen as d
+actor "Admin Akademik" as a
+rectangle "**Layanan Assignment & Assessment**\n(batas sistem)" as s #DDEFF0
+actor "Autentikasi KALAM\n«system»" as au
+actor "Layanan Notifikasi\n«system»" as nt
+m -- s : file tugas /\nketentuan, status
+d -- s : tugas, aturan /\nfile terkumpul
+a -- s : batas global
+s -- au : identitas, peran
+s -- nt : pemberitahuan
+legend right
+ Kotak = sistem yang dirancang; figur = aktor luar;
+ label garis = informasi yang dipertukarkan
+endlegend
+@enduml

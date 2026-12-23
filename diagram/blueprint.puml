@@ -1,0 +1,46 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+skinparam linetype ortho
+package "Klien" {
+ [Web UI Pengumpulan] as ui
+}
+package "Tepi" {
+ [Reverse Proxy / TLS] as px
+}
+package "Aplikasi (modular monolith)" {
+ [UploadController] as uc
+ [ValidationService] as vs
+ [SubmissionService] as ss
+ [AccessPolicy] as ap
+ [OutboxPublisher] as ob
+}
+package "Data" {
+ database "DB metadata\n+ outbox" as db
+ folder "Penyimpanan file" as fs
+}
+[Autentikasi KALAM] as au
+[NotificationHandler] as nh
+ui --> px : HTTPS
+px --> uc
+uc --> au
+uc --> ap
+uc --> vs
+uc --> ss
+ss --> vs
+ss --> db
+ss --> fs
+ob --> db
+ob ..> nh : SubmissionStored
+legend right
+ Garis penuh = panggilan sinkron
+ Garis putus = peristiwa asinkron
+endlegend
+@enduml

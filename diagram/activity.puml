@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+|Mahasiswa|
+start
+:Buka halaman tugas;
+|Sistem|
+:Tampilkan format, batas ukuran,\ndan jumlah file;
+|Mahasiswa|
+repeat
+ :Pilih file;
+ |Sistem|
+ :Pemeriksaan awal di klien;
+ backward:Tampilkan alasan,\nperbaiki file;
+repeat while (lolos?) is ([tidak]) not ([ya])
+|Mahasiswa|
+:Kirim tugas;
+|Sistem|
+:Validasi ulang di server;
+if (valid?) then ([ya])
+ :Simpan file;
+ :Simpan metadata + outbox;
+ if (tersimpan?) then ([ya])
+  :Tampilkan "Berhasil";
+ else ([tidak])
+  :Hapus file (kompensasi);
+  :Tampilkan "Gagal, coba lagi";
+ endif
+else ([tidak])
+ :Tolak dan jelaskan alasan;
+endif
+|Mahasiswa|
+:Baca hasil;
+stop
+@enduml

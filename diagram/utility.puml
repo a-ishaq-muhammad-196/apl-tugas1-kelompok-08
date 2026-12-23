@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+rectangle "Utility" as U
+rectangle "Usability\n(Interaction Capability)" as a
+rectangle "Performance Efficiency" as b
+rectangle "Reliability" as c
+rectangle "Security" as d
+rectangle "Maintainability" as e
+U -- a
+U -- b
+U -- c
+U -- d
+U -- e
+rectangle "QA-01 Ketentuan ditemukan ≤10 detik (H,L)" as q1
+a -- q1
+rectangle "QA-02 Validasi metadata P95 ≤2 detik (H,M)" as q2
+b -- q2
+rectangle "QA-03 Status berhasil hanya jika tersimpan (H,H)" as q3 #DDEFF0
+c -- q3
+rectangle "QA-04 0 akses tidak sah (H,H)" as q4 #DDEFF0
+d -- q4
+rectangle "QA-05 Ubah aturan tanpa ubah kode (M,M)" as q5
+e -- q5
+@enduml

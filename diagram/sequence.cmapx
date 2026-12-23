@@ -1,0 +1,9 @@
+<map id="sequence_map" name="sequence_map">
+<area shape="rect" id="id1" href="tiap" title="tiap" alt="" coords="933,1364,971,1399"/>
+<area shape="rect" id="id2" href="permintaan" title="permintaan" alt="" coords="428,1014,484,1050"/>
+<area shape="rect" id="id3" href="tidak" title="tidak" alt="" coords="595,1200,653,1236"/>
+<area shape="rect" id="id4" href="valid" title="valid" alt="" coords="449,1307,507,1343"/>
+<area shape="rect" id="id5" href="penyimpanan" title="penyimpanan" alt="" coords="469,1803,533,1838"/>
+<area shape="rect" id="id6" href="transaksi" title="transaksi" alt="" coords="616,1631,712,1667"/>
+<area shape="rect" id="id7" href="sudah" title="sudah" alt="" coords="574,908,764,943"/>
+</map>

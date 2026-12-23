@@ -1,0 +1,54 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+class Assignment {
+ -id: UUID
+ -title: String
+ -dueAt: DateTime
+}
+class SubmissionPolicy {
+ -allowedTypes: Set<String>
+ -maxBytes: long
+ -maxFiles: int
+ +permits(f: SubmittedFile): boolean
+}
+class Submission {
+ -id: UUID
+ -studentId: String
+ -idemKey: String
+ -status: Status
+ +markSubmitted()
+ +markFailed()
+}
+class SubmittedFile {
+ -storageKey: String
+ -originalName: String
+ -size: long
+ -sha256: String
+}
+class OutboxEvent {
+ -type: String
+ -sent: boolean
+}
+enum Status {
+ RECEIVED
+ VALIDATED
+ STORED
+ SUBMITTED
+ REJECTED
+ FAILED
+}
+Assignment "1" *-- "1" SubmissionPolicy
+Assignment "1" -- "0..*" Submission
+Submission "1" *-- "1..20" SubmittedFile
+Submission "1" -- "0..1" OutboxEvent
+Submission --> Status
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+actor Pengguna as u
+node "Reverse proxy\n(TLS, batas request)" as px
+node "Server aplikasi" as app {
+ component AccessPolicy
+ component "Modul Pengumpulan" as m
+}
+folder "Penyimpanan di luar webroot" as fs
+database "DB metadata" as db
+u --> px : HTTPS
+px --> app
+m --> AccessPolicy
+m --> fs
+m --> db
+@enduml

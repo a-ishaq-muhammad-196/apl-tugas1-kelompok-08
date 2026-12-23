@@ -1,0 +1,10 @@
+UJI-01 ditolak: 7/7
+UJI-02 diterima (termasuk tepat 2 MB dan 20 file): 3/3
+UJI-03 100 retry: catatan=1, id unik=1
+UJI-04 gagal storage: FAILED=50/50, metadata=0, file yatim=0
+UJI-04 gagal database: FAILED=50/50, metadata=0, file yatim=0
+UJI-05 notifikasi gagal -> SUBMITTED
+UJI-06 akses mahasiswa lain ditolak: 100/100; pemilik=True
+UJI-07 batas 5 MB via konfigurasi, file 3 MB -> SUBMITTED
+UJI-08 validasi 100x file 2 MB: P95=0.003 ms, median=0.002 ms
+Lingkungan: Linux x86_64 Python 3.12.3 CPU 1

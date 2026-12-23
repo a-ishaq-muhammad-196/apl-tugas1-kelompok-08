@@ -1,0 +1,23 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+component SubmissionService as s
+component FileStorage as f
+component SubmissionRepository as r
+database "DB:\nsubmission, file, outbox" as db
+component OutboxPublisher as o
+component NotificationHandler as n
+s --> f : 1. save()
+s --> r : 2. save(tx)
+r --> db
+o --> db : poll
+o ..> n : SubmissionStored
+@enduml

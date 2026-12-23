@@ -1,0 +1,34 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+class OutboxPublisher {
+ -observers: List
+ +subscribe(o)
+ +publishPending()
+}
+interface SubmissionObserver {
+ +onStored(e: SubmissionStored)
+}
+class NotificationHandler {
+ +onStored(e)
+}
+class AuditLogHandler {
+ +onStored(e)
+}
+class SubmissionStored {
+ +eventId: UUID
+ +submissionId: UUID
+}
+OutboxPublisher o-- "0..*" SubmissionObserver
+SubmissionObserver <|.. NotificationHandler
+SubmissionObserver <|.. AuditLogHandler
+OutboxPublisher ..> SubmissionStored
+@enduml

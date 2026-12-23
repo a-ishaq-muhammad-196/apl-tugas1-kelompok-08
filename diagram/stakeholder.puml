@@ -1,0 +1,19 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+rectangle "Power T, Interest R\n**Jaga kepuasan**\nPimpinan fakultas/universitas" as a #F2F6F8
+rectangle "Power T, Interest T\n**Kelola erat**\nTim IT/pengelola KALAM\nDosen; Admin akademik" as b #DDEFF0
+rectangle "Power R, Interest R\n**Pantau**\nVendor/komunitas platform" as c #F2F6F8
+rectangle "Power R, Interest T\n**Beri informasi**\nMahasiswa" as d #F2F6F8
+a -[hidden]right- b
+c -[hidden]right- d
+a -[hidden]down- c
+b -[hidden]down- d
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+[Web UI] as ui
+() "ISubmissionAPI" as api
+[UploadController] as uc
+() "IValidation" as iv
+[ValidationService] as vs
+() "ISubmission" as is
+[SubmissionService] as ss
+() "ISubmissionRepository" as ir
+[SubmissionRepository] as sr
+() "IFileStorage" as ifs
+[FileStorageAdapter] as fa
+[OutboxPublisher] as ob
+() "ISubmissionObserver" as io
+[NotificationHandler] as nh
+api - uc
+ui ..> api
+iv - vs
+uc ..> iv
+is - ss
+uc ..> is
+ss ..> iv
+ir - sr
+ss ..> ir
+ifs - fa
+ss ..> ifs
+ob ..> ir
+io - nh
+ob ..> io
+@enduml

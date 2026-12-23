@@ -1,0 +1,19 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+component UploadController as uc
+component ValidationService as vs
+database "Konfigurasi\nSubmissionPolicy" as cfg
+component "CountRule → SizeRule →\nExtensionRule → ContentTypeRule" as chain
+uc --> vs : check()
+vs --> cfg : getPolicy()
+vs --> chain
+@enduml

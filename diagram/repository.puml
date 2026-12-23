@@ -1,0 +1,27 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+class SubmissionService
+interface SubmissionRepository {
+ +find(student, task, key): Submission
+ +save(s: Submission, e: OutboxEvent)
+ +ownerOf(id): String
+}
+class SqlSubmissionRepository {
+ -db: Connection
+}
+class InMemorySubmissionRepository {
+ <<test double>>
+}
+SubmissionService ..> SubmissionRepository
+SubmissionRepository <|.. SqlSubmissionRepository
+SubmissionRepository <|.. InMemorySubmissionRepository
+@enduml

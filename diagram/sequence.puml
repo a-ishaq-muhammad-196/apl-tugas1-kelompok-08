@@ -1,0 +1,54 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+hide footbox
+skinparam defaultFontSize 16
+skinparam sequenceMessageSpan 2
+actor Mahasiswa as M
+participant "Web UI" as UI
+participant "Upload\nController" as C
+participant "Submission\nService" as S
+participant "Validation\nService" as V
+participant "File\nStorage" as F
+participant "Submission\nRepository" as R
+M -> UI : buka tugas
+UI -> C : getPolicy(taskId)
+C --> UI : SubmissionPolicy
+M -> UI : pilih file, kirim
+UI -> C : submit(files,\nidemKey)
+C -> S : submit()
+S -> R : find(student,\ntask, idemKey)
+R --> S : hasil
+alt sudah pernah berhasil
+ S --> C : SUBMITTED (id lama)
+else permintaan baru
+ S -> V : check(files, policy)
+ V --> S : hasil
+ alt tidak valid
+  S --> C : REJECTED + alasan
+ else valid
+  loop tiap file
+   S -> F : save(file)
+   F --> S : storageKey
+  end
+  S -> R : save(submission, outbox)
+  alt transaksi berhasil
+   R --> S : ok
+   S --> C : SUBMITTED
+  else penyimpanan gagal
+   R --> S : error
+   S -> F : delete(storageKey)
+   S --> C : FAILED
+  end
+ end
+end
+C --> UI : status
+UI --> M : pesan hasil
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+package "Presentation Layer" as p {
+ [Web UI, UploadController] as a
+}
+package "Application Layer" as ap {
+ [SubmissionService,\nValidationService] as b
+}
+package "Domain Layer" as dm {
+ [Submission, SubmissionPolicy,\nValidationRule, port] as c
+}
+package "Infrastructure Layer" as inf {
+ [Repository, FileStorage,\nNotificationHandler] as d
+}
+a ..> b
+b ..> c
+d ..> c
+queue "SubmissionStored" as q
+b -right-> q : terbit (via outbox)
+q -down-> d : konsumsi
+legend right
+ Putus-putus = dependensi kode (ke arah domain)
+ Penuh = aliran peristiwa
+endlegend
+@enduml

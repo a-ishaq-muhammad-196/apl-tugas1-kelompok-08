@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+package "presentation" {
+ class UploadController
+}
+package "application" {
+ class SubmissionService
+ class ValidationService
+ class OutboxPublisher
+}
+package "domain" {
+ class Submission
+ class SubmissionPolicy
+ class ValidationRule
+ interface SubmissionRepository
+ interface FileStorage
+}
+package "infrastructure" {
+ class SqlSubmissionRepository
+ class LocalFileStorage
+ class NotificationHandler
+}
+presentation ..> application
+application ..> domain
+infrastructure .up.> domain
+infrastructure ..> application
+hide members
+hide circle
+@enduml

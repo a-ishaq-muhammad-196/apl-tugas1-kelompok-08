@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+abstract class ValidationRule {
+ -next: ValidationRule
+ +check(files, policy): Result
+ {abstract} #test(files, policy): Result
+}
+class CountRule
+class SizeRule
+class ExtensionRule
+class ContentTypeRule
+class ValidationService {
+ +check(files, policy): Result
+}
+ValidationService --> ValidationRule : kepala rantai
+ValidationRule --> "0..1" ValidationRule : next
+ValidationRule <|-- CountRule
+ValidationRule <|-- SizeRule
+ValidationRule <|-- ExtensionRule
+ValidationRule <|-- ContentTypeRule
+@enduml

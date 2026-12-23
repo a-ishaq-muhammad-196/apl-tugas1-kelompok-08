@@ -1,0 +1,22 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+hide empty description
+[*] --> RECEIVED
+RECEIVED --> VALIDATED : validate [sesuai aturan]
+RECEIVED --> REJECTED : validate [melanggar] / simpan alasan
+VALIDATED --> STORED : storeFiles [semua berhasil]
+VALIDATED --> FAILED : storeFiles [error] / hapus file
+STORED --> SUBMITTED : commit [ok] / tulis outbox
+STORED --> FAILED : commit [error] / hapus file
+REJECTED --> [*]
+FAILED --> [*]
+SUBMITTED --> [*]
+@enduml

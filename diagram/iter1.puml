@@ -1,0 +1,24 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+component "Web UI" as ui
+node "Modul Pengumpulan (modular monolith)" {
+ component "Presentation" as p
+ component "Application" as a
+ component "Domain" as d
+ component "Infrastructure" as i
+}
+ui --> p
+p ..> a
+a ..> d
+a ..> i
+i ..> d
+@enduml

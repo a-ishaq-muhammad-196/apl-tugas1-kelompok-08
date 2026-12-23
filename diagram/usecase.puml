@@ -1,0 +1,32 @@
+@startuml
+skinparam dpi 200
+skinparam shadowing false
+skinparam monochrome false
+skinparam defaultFontName Carlito
+skinparam defaultFontSize 14
+skinparam roundcorner 6
+skinparam ArrowColor #18344E
+skinparam componentStyle uml2
+skinparam BackgroundColor white
+left to right direction
+actor Mahasiswa as m
+actor Dosen as d
+actor "Admin\nAkademik" as a
+actor "Layanan\nNotifikasi" as n
+rectangle "Layanan Assignment & Assessment" {
+ usecase "UC-01\nLihat ketentuan file" as u1
+ usecase "UC-02\nKumpulkan file tugas" as u2
+ usecase "UC-03\nValidasi file" as u3
+ usecase "UC-04\nAtur ketentuan tugas" as u4
+ usecase "UC-05\nUnduh dan periksa file" as u5
+ usecase "UC-06\nKirim notifikasi" as u6
+}
+m -- u1
+m -- u2
+d -- u4
+d -- u5
+a -- u4
+u6 -- n
+u2 ..> u3 : <<include>>
+u6 ..> u2 : <<extend>>
+@enduml
