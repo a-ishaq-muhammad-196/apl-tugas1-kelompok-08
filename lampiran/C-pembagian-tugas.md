@@ -11,3 +11,9 @@ Berkas yang saya kerjakan
 - laporan/A1.md
 - laporan/B1.md
 - laporan/B2.md
+
+## Final Project (ADD 3.0) — Kelas A5
+Dikerjakan sendiri oleh A. Ishaq Muhammad (13020240196): laporan BAB I–VI, diagram, ADR, dan prototipe evaluasi.
+
+Bukti: https://github.com/a-ishaq-muhammad-196/apl-tugas1-kelompok-08/commit/e5dacb6
+Rincian status per item ada pada Lampiran C laporan.
